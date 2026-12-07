@@ -3,22 +3,22 @@ int main()
 {
     int n, temp, lar, digit;
     printf("Enter number: ");
-a:
-    scanf("%d", &n);
-    if (n <= 0)
+    if (scanf("%d", &n) != 1)
     {
         printf("Error! Enter number above 0: ");
-        goto a;
+        return 1;
     }
+    if(n < 0)
+        n *= -1;
     temp = n;
     while (temp)
     {
-        temp /= 10;
         digit = temp % 10;
         if (digit > lar)
         {
             lar = digit;
         }
+        temp /= 10;
     }
     printf("Largest = %d\n", lar);
     return 0;
