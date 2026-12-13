@@ -1,37 +1,31 @@
 #include <stdio.h>
-// #include <sting.h>
-int atoi(char *str)
-{
-    int res = 0;
-    int sign = 1;
-    for (int i = 0; str[i] != '\0'; i++)
-    {
-        if (str[i] >= '0' && str[i] <= '9')
-        {
-            if((str[0] == '-' || str[0] == '+') && (str[1] == '-' || str[1] == '+'))
-            {
-                return 0;
-            }
-            if (str[0] == '-')
-            {
-                sign = -1;
-            }
-            res = res * 10 + str[i] - 48;
-        }
-        else if(str[0] >= 97 || str[0] >= 65)
-        {
-            return 0;
-        }
-    }
-    res *= sign;
-    return res;
-}
+
+int my_atoi(const char []);
+
 int main()
 {
-    char str[100];
-    int res;
+    char str[20];
+    
+    printf("Enter a numeric string : ");
     scanf("%s", str);
-    res = atoi(str);
-    printf("%d\n", res);
+    
+    printf("String to integer is %d\n", my_atoi(str));
     return 0;
+}
+int my_atoi(const char str[])
+{
+    int i = 0, num = 0, sign = 1;
+    if(str[i] == '-' || str[i] == '+')
+    {
+        if(str[i] == '-')
+            sign = -1;
+        i++;
+    }
+    while(str[i] >= '0' && str[i] <= '9')
+    {
+        num = num * 10 + str[i] - 48;
+        i++;
+    }
+    num *= sign;
+    return num;
 }
