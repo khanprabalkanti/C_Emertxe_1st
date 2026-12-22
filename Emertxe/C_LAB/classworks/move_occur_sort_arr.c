@@ -8,13 +8,17 @@
 // }
 void shift_ele_end(int arr[], int size, int my_value)
 {
-    int j = size - 1;
+    int k = 0;
     for (int i = 0; i < size; i++)
     {
-        for (int k = i; k < size - 1; k++)
+        if(arr[i] != my_value)
         {
-            arr[k] = arr[k + 1];
+            arr[k++] = arr[i];
         }
+    }
+    while(k < size)
+    {
+        arr[k++] = my_value;
     }
 }
 void display_arr(int arr[], int size)

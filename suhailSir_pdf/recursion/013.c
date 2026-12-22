@@ -19,7 +19,7 @@ int main()
     char str[100];
     scanf("%[^\n]", str);
     int size = strlen(str);
-    int i = 0, j = size - i - 1;
+    int i = 0, j = size - 1;
     reverse_arr(str, j, i);
     printf("%s ", str);
     printf("\n");

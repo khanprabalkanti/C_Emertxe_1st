@@ -26,7 +26,7 @@ int main()
     {
         scanf("%d", &arr[i]);
     }
-    int i = 0, j = size - i - 1;
+    int i = 0, j = size - 1;
     reverse_arr(arr, j, i);
     for(int i = 0; i < size; i++)
     {

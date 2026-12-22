@@ -2,10 +2,11 @@
 #include<stdio.h>
 int two_power(int n)
 {
-    if(n == 1)
-        return 2;
-    return 2 * two_power(n - 1);
-    printf("%d ", n);
+    if(n <= 0)
+        return 1;
+    int val = 2 * two_power(n - 1);
+    printf("%d ", val);
+    return val;
 }
 int main()
 {
